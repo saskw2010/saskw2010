@@ -337,8 +337,8 @@ Namespace eZee.Security
             End If
             m_ValidationKey = ConfigurationManager.AppSettings("MembershipProviderValidationKeypublic")
             If (String.IsNullOrEmpty(m_ValidationKey) OrElse m_ValidationKey.Contains("AutoGenerate")) Then
-                m_ValidationKey = "34C6EDB4BB2C2E24CE40676F6C78CDE70F24B9B69245760DF6614DD65AF376A2930F598C31A94C1CF"& _ 
-                    "96C3645B4887D7C11B3B25FA8F87D76FFE3F9580BD8A68E"
+                m_ValidationKey = "########"& _ 
+                    "########"
             End If
         End Sub
         

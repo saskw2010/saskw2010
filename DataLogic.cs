@@ -95,7 +95,7 @@ public sealed class DataLogic
             cmd.CommandText = "insertschinformation";
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.Add("@test", SqlDbType.NVarChar, 50);
-            cmd.Parameters["@test"].Value = "17SomeHiddenPassword!76";
+            cmd.Parameters["@test"].Value = "########";
             cmd.Parameters.Add("@valueforencrypt", SqlDbType.NVarChar, 4000);
             cmd.Parameters["@valueforencrypt"].Value = valueforencrypt;
             cmd.Parameters.Add("@encryptvale", SqlDbType.NVarChar, 4000);
@@ -140,7 +140,7 @@ public sealed class DataLogic
 
     public static int excuteupdateencode(string tablenamestr, string fieldnamestring, string keyfieldstring, string keyfieldstringvale)
     {
-        using (var calc = new global::eZee.Data.SqlText(" OPEN SYMMETRIC KEY SymKey DECRYPTION BY ASYMMETRIC KEY AsymKeyPwd WITH PASSWORD = '17SomeHiddenPassword!76';" + " UPDATE dbo." + tablenamestr + " SET " + fieldnamestring + "=ENCRYPTBYKEY(KEY_GUID('SymKey'),CONVERT(nvarchar(MAX)," + fieldnamestring + ")) where " + keyfieldstring + "=" + keyfieldstringvale + ";" + " CLOSE SYMMETRIC KEY SymKey;"))
+        using (var calc = new global::eZee.Data.SqlText(" OPEN SYMMETRIC KEY SymKey DECRYPTION BY ASYMMETRIC KEY AsymKeyPwd WITH PASSWORD = '########';" + " UPDATE dbo." + tablenamestr + " SET " + fieldnamestring + "=ENCRYPTBYKEY(KEY_GUID('SymKey'),CONVERT(nvarchar(MAX)," + fieldnamestring + ")) where " + keyfieldstring + "=" + keyfieldstringvale + ";" + " CLOSE SYMMETRIC KEY SymKey;"))
 
         {
             calc.ExecuteNonQuery();
